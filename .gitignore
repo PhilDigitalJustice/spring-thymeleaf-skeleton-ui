@@ -5,6 +5,14 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+# CUSTOM
+node_modules
+src/main/resources/static/assets/fonts/**
+src/main/resources/static/assets/images/favicon.ico
+src/main/resources/static/assets/images/govuk-**
+src/main/resources/static/govuk-frontend/**
+
+
 ### STS ###
 .apt_generated
 .classpath

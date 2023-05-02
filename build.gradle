@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '3.0.6'
 	id 'io.spring.dependency-management' version '1.1.0'
+	id 'com.github.node-gradle.node' version '3.1.1'
 }
 
 group = 'uk.gov.laa'
@@ -28,4 +29,32 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+task compileSass(type: NpmTask) {
+	dependsOn npmInstall
+	args = ['run', 'sass', 'sass:src/main/resources/static/govuk-frontend/govuk']
+}
+
+task copyGovukImages(type: Copy) {
+	from 'node_modules/govuk-frontend/govuk/assets/images'
+	into 'src/main/resources/static/assets/images'
+}
+
+task copyGovukFonts(type: Copy) {
+	from 'node_modules/govuk-frontend/govuk/assets/fonts'
+	into 'src/main/resources/static/assets/fonts'
+}
+
+task copyGovukJs(type: Copy) {
+	from 'node_modules/govuk-frontend/govuk/all.js'
+	into 'src/main/resources/static/govuk-frontend/govuk'
+}
+
+task prepareAssets {
+	dependsOn compileSass, copyGovukImages, copyGovukFonts, copyGovukJs
+}
+
+build {
+	dependsOn prepareAssets
 }

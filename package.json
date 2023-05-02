@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "sass": "sass"
   },
   "author": "",
   "license": "ISC",
