@@ -1,0 +1,14 @@
+{
+  "name": "spring-thymeleaf-skeleton-ui",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "govuk-frontend": "^4.6.0",
+    "sass": "^1.62.1"
+  }
+}
