@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" class="govuk-template ">
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/templates :: head}"></head>
+<head th:replace="~{fragments/head :: head('Component Examples')}"></head>
 
-<body class="govuk-template__body ">
-<script>
-    document.body.className = ((document.body.className) ? document.body.className + ' js-enabled' : 'js-enabled');
-  </script>
+<body class="govuk-template__body govuk-frontend-supported">
 <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
-
 <header th:replace="~{fragments/templates :: header}"></header>
 
-<div class="govuk-width-container ">
-    <main class="govuk-main-wrapper " id="main-content" role="main">
-        <h1 class="govuk-heading-xl">Spring Thymeleaf Skeleton UI</h1>
+<div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-xl">Component Examples</h1>
+
+        <div class="govuk-inset-text">
+            Sample components inspired by GOV.UK and MOJ patterns.
+        </div>
+
+        <button type="button" class="govuk-button" data-module="govuk-button">Primary action</button>
+
+        <div class="moj-action-bar">
+            <div class="moj-action-bar__actions">
+                <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button">Secondary action</button>
+            </div>
+        </div>
     </main>
 </div>
 
-<footer th:replace="~{fragments/templates :: footer}"></footer>
-<script src="/govuk-frontend/all.js"></script>
-<script>
-    window.GOVUKFrontend.initAll()
-  </script>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 
 </html>

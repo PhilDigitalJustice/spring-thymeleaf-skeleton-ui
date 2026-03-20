@@ -1,60 +1,34 @@
 plugins {
-	id 'java'
-	id 'org.springframework.boot' version '3.0.6'
-	id 'io.spring.dependency-management' version '1.1.0'
-	id 'com.github.node-gradle.node' version '3.1.1'
+    id 'java'
+    id 'uk.gov.laa.springboot.laa-spring-boot-gradle-plugin'
 }
 
 group = 'uk.gov.laa'
 version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '17'
 
-configurations {
-	compileOnly {
-		extendsFrom annotationProcessor
-	}
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 repositories {
-	mavenCentral()
+    mavenCentral()
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
-	implementation 'org.springframework.boot:spring-boot-starter-web'
-	compileOnly 'org.projectlombok:lombok'
-	annotationProcessor 'org.projectlombok:lombok'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+    implementation 'org.webjars:webjars-locator-lite'
+    implementation 'org.webjars.npm:govuk-frontend:5.13.0'
+    implementation 'org.webjars.npm:ministryofjustice__frontend:5.1.5'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-tasks.named('test') {
-	useJUnitPlatform()
-}
-
-task compileSass(type: NpmTask) {
-	dependsOn npmInstall
-	args = ['run', 'sass', 'sass:src/main/resources/static/govuk-frontend/govuk']
-}
-
-task copyGovukImages(type: Copy) {
-	from 'node_modules/govuk-frontend/govuk/assets/images'
-	into 'src/main/resources/static/assets/images'
-}
-
-task copyGovukFonts(type: Copy) {
-	from 'node_modules/govuk-frontend/govuk/assets/fonts'
-	into 'src/main/resources/static/assets/fonts'
-}
-
-task copyGovukJs(type: Copy) {
-	from 'node_modules/govuk-frontend/govuk/all.js'
-	into 'src/main/resources/static/govuk-frontend/govuk'
-}
-
-task prepareAssets {
-	dependsOn compileSass, copyGovukImages, copyGovukFonts, copyGovukJs
-}
-
-build {
-	dependsOn prepareAssets
+test {
+    useJUnitPlatform()
 }
