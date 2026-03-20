@@ -15,7 +15,8 @@ public class SkeletonController {
         "Spring Boot 4 runtime via the LAA Gradle plugin",
         "Thymeleaf server-rendered templates",
         "GOV.UK and MOJ component assets from WebJars",
-        "No Node or npm build pipeline"));
+        "No Node or npm build pipeline",
+        "Spring Web Flow 4.0 sample journey"));
     return "index";
   }
 

@@ -19,6 +19,8 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.webflow:spring-webflow:4.0.0'
 
     implementation 'org.webjars:webjars-locator-lite'
     implementation 'org.webjars.npm:govuk-frontend:5.13.0'

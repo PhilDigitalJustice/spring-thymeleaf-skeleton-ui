@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Simple Web Flow: Complete')}"></head>
+
+<body class="govuk-template__body govuk-frontend-supported">
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header th:replace="~{fragments/templates :: header}"></header>
+
+<div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-l">Journey complete</h1>
+
+        <div class="govuk-panel govuk-panel--confirmation">
+            <h2 class="govuk-panel__title">Flow completed</h2>
+            <div class="govuk-panel__body" th:text="'Case reference: ' + ${journey.caseReference}">
+                Case reference: LAA-2026-0001
+            </div>
+        </div>
+
+        <p class="govuk-body">
+            Return to the <a class="govuk-link" href="/">homepage</a>.
+        </p>
+
+        <form th:action="${flowExecutionUrl}" method="post">
+            <button class="govuk-button govuk-button--secondary" data-module="govuk-button" type="submit" name="_eventId_finish">
+                Finish flow
+            </button>
+        </form>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>

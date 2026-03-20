@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Simple Web Flow: Enter details')}"></head>
+
+<body class="govuk-template__body govuk-frontend-supported">
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header th:replace="~{fragments/templates :: header}"></header>
+
+<div class="govuk-width-container">
+    <nav th:replace="~{fragments/breadcrumbs :: flow('Simple web flow', '/flow/demo', false)}"></nav>
+
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-l">Simple Web Flow example</h1>
+        <p class="govuk-body">Step 1 of 2: Enter a case reference.</p>
+
+        <form th:action="${flowExecutionUrl}" th:object="${journey}" method="post" novalidate>
+            <div th:replace="~{fragments/error-summary :: summary('caseReference')}"></div>
+
+            <div class="govuk-form-group"
+                 th:classappend="${#fields.hasErrors('caseReference')} ? ' govuk-form-group--error'">
+                <label class="govuk-label govuk-label--m" for="caseReference">Case reference</label>
+                <p th:replace="~{fragments/error-message :: field('caseReference')}"></p>
+                <div id="caseReference-hint" class="govuk-hint">For example: LAA-2026-0001</div>
+                <input id="caseReference"
+                       class="govuk-input govuk-!-width-two-thirds"
+                       th:classappend="${#fields.hasErrors('caseReference')} ? ' govuk-input--error'"
+                       type="text"
+                       th:field="*{caseReference}"
+                       aria-describedby="caseReference-hint">
+            </div>
+
+            <button class="govuk-button" data-module="govuk-button" type="submit" name="_eventId_continue">
+                Continue
+            </button>
+        </form>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>
