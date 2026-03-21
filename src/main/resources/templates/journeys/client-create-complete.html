@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(#{journey.client.complete.page.title})}"></head>
+
+<body class="govuk-template__body govuk-frontend-supported">
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
+<header th:replace="~{fragments/templates :: header}"></header>
+
+<div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-l" th:text="#{journey.client.complete.heading}">Client creation complete</h1>
+
+        <div class="govuk-panel govuk-panel--confirmation">
+            <h2 class="govuk-panel__title" th:text="#{journey.client.complete.panel.title}">Client created</h2>
+        </div>
+
+        <p class="govuk-body">
+            <span th:text="#{journey.return.prefix}">Return to the </span><a class="govuk-link" href="/" th:text="#{journey.return.link}">homepage</a><span th:text="#{index.sentence.end}">.</span>
+        </p>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>

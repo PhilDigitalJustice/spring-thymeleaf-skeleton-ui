@@ -15,12 +15,8 @@
 
     <view-state id="checkAnswers" model="journey" view="webflow/demo/check-answers">
         <transition on="back" to="enterDetails" bind="false" validate="false"/>
-        <transition on="confirm" to="complete"/>
+        <transition on="confirm" to="completed" bind="false" validate="false"/>
     </view-state>
 
-    <view-state id="complete" model="journey" view="webflow/demo/complete">
-        <transition on="finish" to="finished"/>
-    </view-state>
-
-    <end-state id="finished"/>
+    <end-state id="completed" view="externalRedirect:/journeys/demo/complete"/>
 </flow>

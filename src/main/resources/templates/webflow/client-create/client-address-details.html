@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(#{flow.client.address.page.title})}"></head>
+
+<body class="govuk-template__body govuk-frontend-supported">
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
+<header th:replace="~{fragments/templates :: header}"></header>
+
+<div class="govuk-width-container">
+    <nav th:replace="~{fragments/breadcrumbs :: flow(#{flow.client.breadcrumb.addressDetails}, #{flow.client.breadcrumb.nameDetails}, ${flowExecutionUrl + '&_eventId_back=1'}, true)}"></nav>
+
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-l" th:text="#{flow.client.heading}">Create client</h1>
+        <p class="govuk-body" th:text="#{flow.client.address.step.text}">Step 2 of 4: Enter client address details.</p>
+
+        <form th:action="${flowExecutionUrl}" th:object="${client}" method="post" novalidate>
+            <div th:replace="~{fragments/error-summary :: summaryForFields('addressLine1')}"></div>
+
+            <div class="govuk-form-group"
+                 th:classappend="${#fields.hasErrors('addressLine1')} ? ' govuk-form-group--error'">
+                <label class="govuk-label govuk-label--m" for="addressLine1" th:text="#{flow.client.addressLine1.label}">Address line 1</label>
+                <p th:replace="~{fragments/error-message :: field('addressLine1')}"></p>
+                <input id="addressLine1"
+                       class="govuk-input govuk-!-width-two-thirds"
+                       th:classappend="${#fields.hasErrors('addressLine1')} ? ' govuk-input--error'"
+                       type="text"
+                       th:field="*{addressLine1}">
+            </div>
+
+            <div class="govuk-form-group">
+                <label class="govuk-label govuk-label--m" for="addressLine2" th:text="#{flow.client.addressLine2.label}">Address line 2</label>
+                <input id="addressLine2"
+                       class="govuk-input govuk-!-width-two-thirds"
+                       type="text"
+                       th:field="*{addressLine2}">
+            </div>
+
+            <button class="govuk-button" data-module="govuk-button" type="submit" name="_eventId_continue">
+                <span th:text="#{button.continue}">Continue</span>
+            </button>
+            <button class="govuk-button govuk-button--secondary" data-module="govuk-button" type="submit" name="_eventId_back">
+                <span th:text="#{button.back}">Back</span>
+            </button>
+        </form>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>

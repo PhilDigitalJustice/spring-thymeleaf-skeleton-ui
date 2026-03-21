@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(#{flow.client.details.page.title})}"></head>
+
+<body class="govuk-template__body govuk-frontend-supported">
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
+<header th:replace="~{fragments/templates :: header}"></header>
+
+<div class="govuk-width-container">
+    <nav th:replace="~{fragments/breadcrumbs :: flow(#{flow.client.breadcrumb.nameDetails}, #{flow.client.breadcrumb.nameDetails}, '/flow/client-create', false)}"></nav>
+
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-l" th:text="#{flow.client.heading}">Create client</h1>
+        <p class="govuk-body" th:text="#{flow.client.details.step.text}">Step 1 of 4: Enter client details.</p>
+
+        <form th:action="${flowExecutionUrl}" th:object="${client}" method="post" novalidate>
+            <div th:replace="~{fragments/error-summary :: summaryForFields('firstName,lastName')}"></div>
+
+            <div class="govuk-form-group"
+                 th:classappend="${#fields.hasErrors('firstName')} ? ' govuk-form-group--error'">
+                <label class="govuk-label govuk-label--m" for="firstName" th:text="#{flow.client.firstName.label}">First name</label>
+                <p th:replace="~{fragments/error-message :: field('firstName')}"></p>
+                <input id="firstName"
+                       class="govuk-input govuk-!-width-two-thirds"
+                       th:classappend="${#fields.hasErrors('firstName')} ? ' govuk-input--error'"
+                       type="text"
+                       th:field="*{firstName}">
+            </div>
+
+            <div class="govuk-form-group"
+                 th:classappend="${#fields.hasErrors('lastName')} ? ' govuk-form-group--error'">
+                <label class="govuk-label govuk-label--m" for="lastName" th:text="#{flow.client.lastName.label}">Last name</label>
+                <p th:replace="~{fragments/error-message :: field('lastName')}"></p>
+                <input id="lastName"
+                       class="govuk-input govuk-!-width-two-thirds"
+                       th:classappend="${#fields.hasErrors('lastName')} ? ' govuk-input--error'"
+                       type="text"
+                       th:field="*{lastName}">
+            </div>
+
+            <button class="govuk-button" data-module="govuk-button" type="submit" name="_eventId_continue">
+                <span th:text="#{button.continue}">Continue</span>
+            </button>
+        </form>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>

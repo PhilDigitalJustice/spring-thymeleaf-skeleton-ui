@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flow xmlns="http://www.springframework.org/schema/webflow"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.springframework.org/schema/webflow https://www.springframework.org/schema/webflow/spring-webflow.xsd"
+      start-state="clientDetails">
+
+    <var name="client" class="uk.gov.laa.skeletonui.flow.ClientCreationForm"/>
+
+    <view-state id="clientDetails" model="client" view="webflow/client-create/client-details">
+        <binder>
+            <binding property="firstName"/>
+            <binding property="lastName"/>
+        </binder>
+        <transition on="continue" to="clientAddressDetails" bind="true" validate="true"/>
+    </view-state>
+
+    <view-state id="clientAddressDetails" model="client" view="webflow/client-create/client-address-details">
+        <binder>
+            <binding property="addressLine1"/>
+            <binding property="addressLine2"/>
+        </binder>
+        <transition on="back" to="clientDetails" bind="false" validate="false"/>
+        <transition on="continue" to="checkClientDetails" bind="true" validate="true"/>
+    </view-state>
+
+    <view-state id="checkClientDetails" model="client" view="webflow/client-create/check-client-details">
+        <transition on="back" to="clientAddressDetails" bind="false" validate="false"/>
+        <transition on="confirm" to="completed" bind="false" validate="false"/>
+    </view-state>
+
+    <end-state id="completed" view="externalRedirect:/journeys/client-create/complete"/>
+</flow>

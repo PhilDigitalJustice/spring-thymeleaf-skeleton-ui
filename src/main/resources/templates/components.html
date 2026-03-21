@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/head :: head('Component Examples')}"></head>
+<head th:replace="~{fragments/head :: head(#{components.page.title})}"></head>
 
 <body class="govuk-template__body govuk-frontend-supported">
-<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
 <header th:replace="~{fragments/templates :: header}"></header>
 
 <div class="govuk-width-container">
     <main class="govuk-main-wrapper" id="main-content" role="main">
-        <h1 class="govuk-heading-xl">Component Examples</h1>
+        <h1 class="govuk-heading-xl" th:text="#{components.heading}">Component Examples</h1>
 
-        <div class="govuk-inset-text">
-            Sample components inspired by GOV.UK and MOJ patterns.
-        </div>
+        <div class="govuk-inset-text" th:text="#{components.inset}">Sample components inspired by GOV.UK and MOJ patterns.</div>
 
-        <button type="button" class="govuk-button" data-module="govuk-button">Primary action</button>
+        <button type="button" class="govuk-button" data-module="govuk-button" th:text="#{components.primary.action}">Primary action</button>
 
         <div class="moj-action-bar">
             <div class="moj-action-bar__actions">
-                <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button">Secondary action</button>
+                <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" th:text="#{components.secondary.action}">Secondary action</button>
             </div>
         </div>
     </main>

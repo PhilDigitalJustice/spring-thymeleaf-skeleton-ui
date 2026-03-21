@@ -1,32 +1,32 @@
 <!DOCTYPE html>
 <html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/head :: head('Simple Web Flow: Check answers')}"></head>
+<head th:replace="~{fragments/head :: head(#{flow.demo.check.page.title})}"></head>
 
 <body class="govuk-template__body govuk-frontend-supported">
-<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
 <header th:replace="~{fragments/templates :: header}"></header>
 
 <div class="govuk-width-container">
-    <nav th:replace="~{fragments/breadcrumbs :: flow('Check answers', ${flowExecutionUrl + '&_eventId_back=1'}, true)}"></nav>
+    <nav th:replace="~{fragments/breadcrumbs :: flow(#{flow.demo.check.breadcrumb.current}, #{flow.demo.breadcrumb.root}, ${flowExecutionUrl + '&_eventId_back=1'}, true)}"></nav>
 
     <main class="govuk-main-wrapper" id="main-content" role="main">
-        <h1 class="govuk-heading-l">Check your answers</h1>
-        <p class="govuk-body">Step 2 of 2: Confirm your entry.</p>
+        <h1 class="govuk-heading-l" th:text="#{flow.demo.check.heading}">Check your answers</h1>
+        <p class="govuk-body" th:text="#{flow.demo.check.step.text}">Step 2 of 2: Confirm your entry.</p>
 
         <dl class="govuk-summary-list">
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">Case reference</dt>
+                <dt class="govuk-summary-list__key" th:text="#{flow.demo.caseReference.label}">Case reference</dt>
                 <dd class="govuk-summary-list__value" th:text="${journey.caseReference}">LAA-2026-0001</dd>
             </div>
         </dl>
 
         <form th:action="${flowExecutionUrl}" method="post">
             <button class="govuk-button" data-module="govuk-button" type="submit" name="_eventId_confirm">
-                Confirm and finish
+                <span th:text="#{flow.demo.check.confirm.button}">Confirm and finish</span>
             </button>
             <button class="govuk-button govuk-button--secondary" data-module="govuk-button" type="submit" name="_eventId_back">
-                Change details
+                <span th:text="#{flow.demo.check.change.button}">Change details</span>
             </button>
         </form>
     </main>

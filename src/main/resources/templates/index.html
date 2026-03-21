@@ -1,33 +1,37 @@
 <!DOCTYPE html>
 <html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/head :: head('Spring Thymeleaf Skeleton UI')}"></head>
+<head th:replace="~{fragments/head :: head(#{index.page.title})}"></head>
 
 <body class="govuk-template__body govuk-frontend-supported">
-<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
 <header th:replace="~{fragments/templates :: header}"></header>
 
 <div class="govuk-width-container">
     <main class="govuk-main-wrapper" id="main-content" role="main">
         <h1 class="govuk-heading-xl" th:text="${serviceName}">Spring Thymeleaf Skeleton UI</h1>
 
-        <div class="moj-banner" role="region" aria-label="Skeleton guidance">
-            <div class="moj-banner__message">
+        <div class="moj-banner" role="region" th:attr="aria-label=#{index.banner.aria}">
+            <div class="moj-banner__message" th:text="#{index.banner.message}">
                 Baseline template using GOV.UK and MOJ components with WebJars.
             </div>
         </div>
 
-        <h2 class="govuk-heading-m">Included Foundations</h2>
+        <h2 class="govuk-heading-m" th:text="#{index.foundations.heading}">Included Foundations</h2>
         <ul class="govuk-list govuk-list--bullet">
             <li th:each="item : ${foundationItems}" th:text="${item}"></li>
         </ul>
 
         <p class="govuk-body">
-            Explore example components on the <a class="govuk-link" href="/components">components page</a>.
+            <span th:text="#{index.components.prefix}">Explore example components on the </span><a class="govuk-link" href="/components" th:text="#{index.components.link}">components page</a><span th:text="#{index.sentence.end}">.</span>
         </p>
 
         <p class="govuk-body">
-            Start the sample flow on <a class="govuk-link" href="/flow/demo">Simple Web Flow journey</a>.
+            <span th:text="#{index.demo.prefix}">Start the sample flow on </span><a class="govuk-link" href="/flow/demo" th:text="#{index.demo.link}">Simple Web Flow journey</a><span th:text="#{index.sentence.end}">.</span>
+        </p>
+
+        <p class="govuk-body">
+            <span th:text="#{index.client.prefix}">Start the multi-step sample on </span><a class="govuk-link" href="/flow/client-create" th:text="#{index.client.link}">Client creation journey</a><span th:text="#{index.sentence.end}">.</span>
         </p>
     </main>
 </div>

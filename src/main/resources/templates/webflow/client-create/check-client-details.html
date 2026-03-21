@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(#{flow.client.check.page.title})}"></head>
+
+<body class="govuk-template__body govuk-frontend-supported">
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
+<header th:replace="~{fragments/templates :: header}"></header>
+
+<div class="govuk-width-container">
+    <nav th:replace="~{fragments/breadcrumbs :: flow(#{flow.client.breadcrumb.checkDetails}, #{flow.client.breadcrumb.addressDetails}, ${flowExecutionUrl + '&_eventId_back=1'}, true)}"></nav>
+
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-l" th:text="#{flow.client.check.heading}">Check client details</h1>
+        <p class="govuk-body" th:text="#{flow.client.check.step.text}">Step 3 of 4: Confirm the client details.</p>
+
+        <dl class="govuk-summary-list">
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key" th:text="#{flow.client.firstName.label}">First name</dt>
+                <dd class="govuk-summary-list__value" th:text="${client.firstName}">Alex</dd>
+            </div>
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key" th:text="#{flow.client.lastName.label}">Last name</dt>
+                <dd class="govuk-summary-list__value" th:text="${client.lastName}">Morgan</dd>
+            </div>
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key" th:text="#{flow.client.addressLine1.label}">Address line 1</dt>
+                <dd class="govuk-summary-list__value" th:text="${client.addressLine1}">10 Downing Street</dd>
+            </div>
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key" th:text="#{flow.client.addressLine2.label}">Address line 2</dt>
+                <dd class="govuk-summary-list__value" th:text="${client.addressLine2}">Westminster</dd>
+            </div>
+        </dl>
+
+        <form th:action="${flowExecutionUrl}" method="post">
+            <button class="govuk-button" data-module="govuk-button" type="submit" name="_eventId_confirm">
+                <span th:text="#{flow.client.check.confirm.button}">Confirm client</span>
+            </button>
+            <button class="govuk-button govuk-button--secondary" data-module="govuk-button" type="submit" name="_eventId_back">
+                <span th:text="#{flow.client.check.change.button}">Change address details</span>
+            </button>
+        </form>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>

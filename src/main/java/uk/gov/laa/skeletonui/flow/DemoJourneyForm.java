@@ -3,7 +3,11 @@ package uk.gov.laa.skeletonui.flow;
 import java.io.Serial;
 import java.io.Serializable;
 import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public class DemoJourneyForm implements Serializable {
 
   @Serial
@@ -12,11 +16,4 @@ public class DemoJourneyForm implements Serializable {
   @NotBlank(message = "Enter a case reference")
   private String caseReference;
 
-  public String getCaseReference() {
-    return caseReference;
-  }
-
-  public void setCaseReference(String caseReference) {
-    this.caseReference = caseReference;
-  }
 }
