@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(#{error.flow.closed.page.title})}"></head>
+
+<body class="govuk-template__body govuk-frontend-supported">
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link" th:text="#{common.skip.link}">Skip to main content</a>
+<header th:replace="~{fragments/templates :: header}"></header>
+
+<div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+        <h1 class="govuk-heading-l" th:text="#{error.flow.closed.heading}">This flow has already ended</h1>
+        <p class="govuk-body" th:text="#{error.flow.closed.body}">
+            You cannot continue with this journey because the flow execution has already been closed.
+        </p>
+        <ul class="govuk-list govuk-list--bullet">
+            <li><a class="govuk-link" href="/flow/demo" th:text="#{error.flow.closed.link.demo}">Start simple web flow again</a></li>
+            <li><a class="govuk-link" href="/flow/client-create" th:text="#{error.flow.closed.link.client}">Start client creation again</a></li>
+            <li><a class="govuk-link" href="/" th:text="#{error.flow.closed.link.home}">Return to homepage</a></li>
+        </ul>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>

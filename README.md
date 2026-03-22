@@ -1,4 +1,3 @@
 # spring-thymeleaf-skeleton-ui
 
-This spring thymeleaf skeleton uses govuk templates.
-
+Spring Thymeleaf skeleton using GOV.UK and MOJ component foundations via WebJars (no Node pipeline).

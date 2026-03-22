@@ -1,0 +1,11 @@
+<nav th:fragment="flow(currentLabel, flowLabel, flowLink, showFlowLink)" class="govuk-breadcrumbs" aria-label="Breadcrumb">
+    <ol class="govuk-breadcrumbs__list">
+        <li class="govuk-breadcrumbs__list-item">
+            <a class="govuk-breadcrumbs__link" href="/" th:text="#{breadcrumbs.home}">Home</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item" th:if="${showFlowLink}">
+            <a class="govuk-breadcrumbs__link" th:href="${flowLink}" th:text="${flowLabel}">Flow</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item" aria-current="page" th:text="${currentLabel}">Current page</li>
+    </ol>
+</nav>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flow xmlns="http://www.springframework.org/schema/webflow"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.springframework.org/schema/webflow https://www.springframework.org/schema/webflow/spring-webflow.xsd"
+      start-state="enterDetails">
+
+    <var name="journey" class="uk.gov.laa.skeletonui.flow.DemoJourneyForm"/>
+
+    <view-state id="enterDetails" model="journey" view="webflow/demo/enter-details">
+        <binder>
+            <binding property="caseReference"/>
+        </binder>
+        <transition on="continue" to="checkAnswers" bind="true" validate="true"/>
+    </view-state>
+
+    <view-state id="checkAnswers" model="journey" view="webflow/demo/check-answers">
+        <transition on="back" to="enterDetails" bind="false" validate="false"/>
+        <transition on="confirm" to="completed" bind="false" validate="false"/>
+    </view-state>
+
+    <end-state id="completed" view="externalRedirect:/journeys/demo/complete"/>
+</flow>

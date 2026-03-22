@@ -1,0 +1,6 @@
+<p th:fragment="field(fieldName)"
+   class="govuk-error-message"
+   th:if="${#fields.hasErrors(fieldName)}">
+    <span class="govuk-visually-hidden" th:text="#{errors.prefix}">Error:</span>
+    <span th:text="${#fields.errors(fieldName)[0]}">Error message</span>
+</p>

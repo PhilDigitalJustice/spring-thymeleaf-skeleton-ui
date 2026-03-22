@@ -1,0 +1,16 @@
+<div th:fragment="summaryForFields(fieldNamesCsv)"
+     class="govuk-error-summary"
+     data-module="govuk-error-summary"
+     aria-labelledby="error-summary-title-multi"
+     role="alert"
+     tabindex="-1"
+     th:if="${#fields.hasAnyErrors()}">
+    <h2 class="govuk-error-summary__title" id="error-summary-title-multi" th:text="#{errors.summary.title}">There is a problem</h2>
+    <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+            <li th:each="fieldName : ${fieldNamesCsv.split(',')}" th:if="${#fields.hasErrors(fieldName)}">
+                <a th:href="${'#' + fieldName}" th:text="${#fields.errors(fieldName)[0]}">Error</a>
+            </li>
+        </ul>
+    </div>
+</div>
